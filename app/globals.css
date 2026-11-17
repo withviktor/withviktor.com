@@ -557,3 +557,73 @@ html.glow .link {
     animation: none;
   }
 }
+
+/* ── Achievements (components/achievements.tsx) ── */
+@keyframes achievement-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.achievement > div {
+  animation: achievement-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+/* a thin spinning rainbow edge on the big card */
+.achievement-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--magic-angle),
+    #ff9a5c, #ff5fa2, #b06bff, #5c8bff, #3fe0ff, #ffd36b, #ff9a5c
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  animation: magic-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+
+/* ── 100 clicks: sparkle burst + aurora ── */
+@keyframes spark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
+  12% { opacity: 1; }
+  75% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--s)) rotate(var(--r));
+  }
+}
+.spark {
+  animation-name: spark;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+@keyframes aurora {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 0.55; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+.aurora {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 140vmax;
+  height: 140vmax;
+  margin: -70vmax 0 0 -70vmax;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--magic-angle),
+    #ff9a5c, #ff5fa2, #b06bff, #5c8bff, #3fe0ff, #ffd36b, #ff9a5c
+  );
+  mask: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.5) 25%, transparent 60%);
+  filter: blur(40px);
+  animation: aurora 2.8s cubic-bezier(0.22, 1, 0.36, 1) both, magic-spin 2.8s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement > div,
+  .achievement-card::before {
+    animation: none;
+  }
+}

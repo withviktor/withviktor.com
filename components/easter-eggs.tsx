@@ -1,8 +1,9 @@
 "use client";
 
-import { type LucideIcon, SparklesIcon, TrophyIcon } from "lucide-react";
+import { CrownIcon, type LucideIcon, SparklesIcon, TrophyIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Achievements, foundEgg, unlockMadman } from "@/components/achievements";
 import { Art } from "@/components/tiles";
 import { site, type Tile } from "@/lib/site";
 
@@ -10,7 +11,7 @@ const SECRET = "hej";
 const PIXEL_SECRET = "pixel";
 
 const kinds: Tile["kind"][] = [
-  "hej", "swift", "typescript", "react", "nextjs", "express", "trpc", "betterauth", "railway",
+  "hej", "swift", "typescript", "react", "nextjs", "express", "trpc", "betterauth", "stripe", "railway",
   "claudecode", "codex", "mobbin", "wisprflow", "github", "instagram", "youtube", "linkedin", "x",
 ];
 
@@ -32,7 +33,7 @@ function greet() {
     `%cI'm ${site.name}, a software engineer building Hej Studio and my own apps.\nLike poking around? Say hi: ${site.email}`,
     body,
   );
-  console.log(`%cPsst… close DevTools and type "${SECRET}" anywhere on the page. Then try "${PIXEL_SECRET}".\nAnd that empty slot? Click it. A lot.`, hint);
+  console.log(`%cPsst… close DevTools and type "${SECRET}" anywhere on the page. Then try "${PIXEL_SECRET}".\nAnd that empty slot? Click it. A lot.\n4 secrets in total. Find them all.`, hint);
 }
 
 /** Loads Hej Pixel ahead of time, so switching modes never waits on the network. */
@@ -45,7 +46,10 @@ function loadPixelFont() {
 async function togglePixelMode() {
   const root = document.documentElement;
   const turnOn = !root.classList.contains("pixel");
-  if (turnOn) await loadPixelFont();
+  if (turnOn) {
+    await loadPixelFont();
+    foundEgg("pixel");
+  }
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     root.classList.toggle("pixel", turnOn);
@@ -69,6 +73,7 @@ async function togglePixelMode() {
 const GLOW_CLICKS = 5;
 const GLOW_GAP = 900; // ms allowed between clicks
 const GLOW_FOR = 9000; // ms the glow lasts
+const MADMAN_CLICKS = 100;
 let glowTimer: ReturnType<typeof setTimeout> | undefined;
 
 type Caption = { text: string; icon?: LucideIcon };
@@ -80,6 +85,10 @@ function caption(n: number): Caption | null {
   if (n === 10) return { text: "10! you ok?" };
   if (n === 15) return { text: "this is a lot of clicks" };
   if (n === 20) return { text: "click champion", icon: TrophyIcon };
+  if (n === 50) return { text: "halfway to… something?" };
+  if (n === 90) return { text: "it's coming" };
+  if (n === 99) return { text: "one more…" };
+  if (n === MADMAN_CLICKS) return { text: "absolute madman", icon: CrownIcon };
   if (n > 20 && n % 5 === 0) return { text: `${n}. respect.` };
   return n < 10 ? { text: "it's already magic" } : null;
 }
@@ -109,8 +118,64 @@ function ClickPop({ pop, onDone }: { pop: Pop; onDone: () => void }) {
   );
 }
 
+type Burst = { id: number; x: number; y: number };
+
+const BURST_COLORS = ["#ff9a5c", "#ff5fa2", "#b06bff", "#5c8bff", "#3fe0ff", "#ffd36b"];
+
+/** The 100-click payoff: sparkles explode out of the slot while an aurora washes over the page. */
+function SparkleBurst({ burst, onDone }: { burst: Burst; onDone: () => void }) {
+  const [sparks] = useState(() =>
+    Array.from({ length: 56 }, (_, i) => {
+      const angle = (i / 56) * Math.PI * 2 + Math.random() * 0.4;
+      const dist = 110 + Math.random() * 360;
+      return {
+        id: i,
+        tx: Math.cos(angle) * dist,
+        ty: Math.sin(angle) * dist - 40,
+        r: Math.round((Math.random() - 0.5) * 540),
+        s: 0.5 + Math.random() * 1.1,
+        d: 1.1 + Math.random() * 0.9,
+        color: BURST_COLORS[i % BURST_COLORS.length],
+      };
+    }),
+  );
+
+  useEffect(() => {
+    const t = setTimeout(onDone, 3200);
+    return () => clearTimeout(t);
+  }, [onDone]);
+
+  return createPortal(
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[65] overflow-hidden">
+      <div className="aurora" style={{ "--x": `${burst.x}px`, "--y": `${burst.y}px` } as React.CSSProperties} />
+      {sparks.map((p) => (
+        <SparklesIcon
+          key={p.id}
+          className="spark absolute size-5"
+          style={
+            {
+              left: burst.x,
+              top: burst.y,
+              color: p.color,
+              "--tx": `${p.tx}px`,
+              "--ty": `${p.ty}px`,
+              "--r": `${p.r}deg`,
+              "--s": p.s,
+              animationDuration: `${p.d}s`,
+            } as React.CSSProperties
+          }
+          fill="currentColor"
+          strokeWidth={1.5}
+        />
+      ))}
+    </div>,
+    document.body,
+  );
+}
+
 function startGlow() {
   const root = document.documentElement;
+  if (!root.classList.contains("glow")) foundEgg("glow");
   root.classList.add("glow");
   clearTimeout(glowTimer);
   glowTimer = setTimeout(() => root.classList.remove("glow"), GLOW_FOR);
@@ -206,7 +271,9 @@ function LogoRain({ onDone }: { onDone: () => void }) {
 export function EasterEggs() {
   const [run, setRun] = useState(0);
   const [pop, setPop] = useState<Pop | null>(null);
+  const [burst, setBurst] = useState<Burst | null>(null);
   const stop = useCallback(() => setRun(0), []);
+  const clearBurst = useCallback(() => setBurst(null), []);
   const clearPop = useCallback(() => setPop(null), []);
 
   useEffect(() => {
@@ -220,6 +287,7 @@ export function EasterEggs() {
       if (buffer.endsWith(SECRET)) {
         buffer = "";
         setRun((n) => n + 1);
+        foundEgg("hej");
       } else if (buffer.endsWith(PIXEL_SECRET)) {
         buffer = "";
         togglePixelMode();
@@ -245,6 +313,12 @@ export function EasterEggs() {
         dx: Math.round((Math.random() - 0.5) * 24),
       });
       if (clicks >= GLOW_CLICKS) startGlow(); // keeps glowing while the streak continues
+      if (clicks === MADMAN_CLICKS) {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setBurst({ id: now, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+        }
+        unlockMadman();
+      }
     };
 
     // Warm up the pixel font once the page is idle.
@@ -261,8 +335,10 @@ export function EasterEggs() {
 
   return (
     <>
-      {run > 0 && <LogoRain key={run} onDone={stop} />}
-      {pop && <ClickPop key={pop.id} pop={pop} onDone={clearPop} />}
+      {run > 0 && <LogoRain key={`rain-${run}`} onDone={stop} />}
+      {pop && <ClickPop key={`pop-${pop.id}`} pop={pop} onDone={clearPop} />}
+      {burst && <SparkleBurst key={`burst-${burst.id}`} burst={burst} onDone={clearBurst} />}
+      <Achievements />
     </>
   );
 }

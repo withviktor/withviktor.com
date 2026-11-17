@@ -16,7 +16,8 @@ export type Tile = {
     | "hej" | "next"
     | "x" | "github" | "linkedin" | "instagram" | "youtube"
     | "swift" | "typescript" | "react" | "nextjs" | "express" | "trpc" | "betterauth"
-    | "codex" | "railway" | "claudecode" | "mobbin" | "wisprflow";
+    | "codex" | "stripe" | "railway" | "claudecode" | "mobbin" | "wisprflow"
+    | "convex" | "supabase" | "firebase" | "posthog";
   label: string;
   href?: string;
 };
@@ -62,6 +63,7 @@ export const stack: { title: string; items: StackItem[] }[] = [
       { kind: "express", name: "Express", use: "Server", href: "https://expressjs.com" },
       { kind: "trpc", name: "tRPC", use: "Connects it all, because it's cool", href: "https://trpc.io" },
       { kind: "betterauth", name: "Better Auth", use: "Authentication", href: "https://www.better-auth.com" },
+      { kind: "stripe", name: "Stripe", use: "Payments", href: "https://stripe.com" },
       { kind: "railway", name: "Railway", use: "Hosting", href: "https://railway.com" },
     ],
   },
@@ -72,6 +74,15 @@ export const stack: { title: string; items: StackItem[] }[] = [
       { kind: "codex", name: "Codex", use: "OpenAI's coding app, now and then", href: "https://openai.com/codex/" },
       { kind: "mobbin", name: "Mobbin", use: "Design inspiration", href: "https://mobbin.com" },
       { kind: "wisprflow", name: "Wispr Flow", use: "Dictation", href: "https://wisprflow.ai" },
+    ],
+  },
+  {
+    title: "On my radar",
+    items: [
+      { kind: "convex", name: "Convex", use: "Reactive TypeScript backend", href: "https://www.convex.dev" },
+      { kind: "supabase", name: "Supabase", use: "Postgres with extras", href: "https://supabase.com" },
+      { kind: "firebase", name: "Firebase", use: "Push and crash reports for iOS", href: "https://firebase.google.com" },
+      { kind: "posthog", name: "PostHog", use: "Product analytics", href: "https://posthog.com" },
     ],
   },
 ];

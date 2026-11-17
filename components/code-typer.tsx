@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { foundEgg } from "@/components/achievements";
 import { cn } from "@/lib/utils";
 
 const snippets = [
@@ -129,7 +130,13 @@ export function CodeTyper({ children }: { children: React.ReactElement }) {
   }
 
   return (
-    <Dialog onOpenChange={(open) => open && reset(round)}>
+    <Dialog
+      onOpenChange={(open) => {
+        if (!open) return;
+        reset(round);
+        foundEgg("typer"); // finding the game is the secret
+      }}
+    >
       <DialogTrigger render={children} />
       <DialogPopup initialFocus={inputRef} className="sm:max-w-xl">
         <DialogHeader>
