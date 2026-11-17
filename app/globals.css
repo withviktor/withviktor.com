@@ -264,6 +264,7 @@
 .link {
   color: var(--foreground);
   font-weight: 400;
+  white-space: nowrap;
   text-decoration: none;
   background-image:
     linear-gradient(currentColor, currentColor),

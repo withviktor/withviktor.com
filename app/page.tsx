@@ -8,7 +8,7 @@ const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 const link = "link";
 
-/** One sentence of the page: text with its tiles beside it. Wraps under on small screens. */
+/** One sentence of the page. Tiles sit inline after the words, so they stay beside the text even when it wraps. */
 function Line({
   i,
   children,
@@ -22,7 +22,7 @@ function Line({
 }) {
   return (
     <Tag
-      className={`reveal flex flex-col items-start gap-2.5 font-light sm:flex-row sm:items-center sm:gap-3 ${className ?? ""}`}
+      className={`reveal font-light [&>*+*]:ml-3 ${className ?? ""}`}
       style={delay(i)}
     >
       {children}
@@ -76,7 +76,7 @@ export default function Home() {
               type="button"
               aria-label="Play a little typing game"
               title="Click me"
-              className="tile-wrap group/avatar relative cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="tile-wrap group/avatar relative inline-block cursor-pointer rounded-full align-middle outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Avatar className="size-10 ring-1 ring-black/5 shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/avatar:scale-110 group-hover/avatar:-rotate-6 group-active/avatar:scale-95 dark:ring-white/10">
                 <AvatarImage src={site.avatar} alt="" />
@@ -88,7 +88,7 @@ export default function Home() {
 
         <div className="flex flex-col gap-5">
           <Line i={1}>
-            <span>Software engineer building Hej Studio</span>
+            <span>Software engineer building Hej&nbsp;Studio</span>
             <TileStack tiles={studioTiles} />
           </Line>
           <Line i={2}>
