@@ -1,69 +1,132 @@
-import Image from "next/image";
+import { CodeTyper } from "@/components/code-typer";
+import { TileStack } from "@/components/tiles";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Link from "next/link";
+import { appTiles, site, socialTiles, studioTiles } from "@/lib/site";
+
+const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+const link = "link";
+
+/** One sentence of the page: text with its tiles beside it. Wraps under on small screens. */
+function Line({
+  i,
+  children,
+  className,
+  as: Tag = "p",
+}: {
+  i: number;
+  children: React.ReactNode;
+  className?: string;
+  as?: "p" | "h1";
+}) {
+  return (
+    <Tag
+      className={`reveal flex flex-col items-start gap-2.5 font-light sm:flex-row sm:items-center sm:gap-3 ${className ?? ""}`}
+      style={delay(i)}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+// Tells search engines who this site is about, so it can show up for your name.
+const personSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      alternateName: ["Viktor Ciernava", "withviktor"],
+      givenName: "Viktor",
+      familyName: "Čierňava",
+      url: site.url,
+      image: `${site.url}${site.avatar}`,
+      email: `mailto:${site.email}`,
+      jobTitle: "Software Engineer",
+      worksFor: { "@type": "Organization", name: "Hej Studio", url: site.studio },
+      knowsAbout: ["Swift", "TypeScript", "React", "Next.js", "Express", "tRPC"],
+      sameAs: socialTiles.map((t) => t.href).filter(Boolean),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      publisher: { "@id": `${site.url}/#person` },
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="mx-auto w-full max-w-2xl px-7 pt-20 pb-24 sm:pt-36">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
+      />
+      <div className="text-[1.4rem] leading-snug font-light tracking-[-0.02em] text-foreground/85 sm:text-[1.75rem]">
+        <Line i={0} as="h1" className="mb-12">
+          <span>
+            Hi, I&apos;m <span className="glow-text font-normal text-foreground">Viktor Čierňava</span>
+          </span>
+          <CodeTyper>
+            <button
+              type="button"
+              aria-label="Play a little typing game"
+              title="Click me"
+              className="tile-wrap group/avatar relative cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <Avatar className="size-10 ring-1 ring-black/5 shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/avatar:scale-110 group-hover/avatar:-rotate-6 group-active/avatar:scale-95 dark:ring-white/10">
+                <AvatarImage src={site.avatar} alt="" />
+                <AvatarFallback>VČ</AvatarFallback>
+              </Avatar>
+            </button>
+          </CodeTyper>
+        </Line>
+
+        <div className="flex flex-col gap-5">
+          <Line i={1}>
+            <span>Software engineer building Hej Studio</span>
+            <TileStack tiles={studioTiles} />
+          </Line>
+          <Line i={2}>
+            <span>and my own apps, solo</span>
+            <TileStack tiles={appTiles} />
+          </Line>
+          <Line i={3}>
+            <span className="text-muted-foreground">Doing my own thing, seeing where it leads.</span>
+          </Line>
+          <Line i={4} className="mt-8">
+            <span>Say hi on</span>
+            <TileStack tiles={socialTiles} />
+          </Line>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+      </div>
+
+      <hr className="reveal my-12 border-0 border-t border-dotted border-foreground/20" style={delay(5)} />
+
+      <div className="reveal flex flex-col gap-2 text-lg font-light text-foreground/85" style={delay(6)}>
+        <p>
+          Need software built for your company?{" "}
+          <a href={site.studio} target="_blank" rel="noopener noreferrer" className={link}>
+            Work with Hej Studio.
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+        </p>
+        <p>
+          Curious what I build with?{" "}
+          <Link href="/stack" className={link}>
+            See my stack.
+          </Link>
+        </p>
+        <p>
+          Just want to say hello?{" "}
+          <a href={`mailto:${site.email}`} className={link}>
+            Send me an email.
           </a>
-        </div>
-      </main>
-    </div>
+        </p>
+      </div>
+    </main>
   );
 }
