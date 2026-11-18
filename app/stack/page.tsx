@@ -17,15 +17,20 @@ export default function StackPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-7 pt-20 pb-24 sm:pt-36">
       <header className="reveal" style={delay(0)}>
-        <Button
-          variant="outline"
-          size="icon-lg"
-          aria-label="Back to home"
-          className="-ml-1 rounded-full text-muted-foreground transition-[color,translate] hover:-translate-x-0.5 hover:text-foreground"
-          render={<Link href="/" />}
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ChevronLeftIcon className="size-5" />
-        </Button>
+          <Button
+            variant="outline"
+            size="icon-lg"
+            aria-label="Back to home"
+            className="-ml-1 rounded-full text-muted-foreground transition-[color,translate] before:shadow-none! group-hover:-translate-x-0.5 group-hover:text-foreground"
+          >
+            <ChevronLeftIcon className="size-5" />
+          </Button>
+          Return to home
+        </Link>
         <h1 className="mt-8 text-[1.4rem] leading-snug font-light tracking-[-0.02em] text-foreground/85 sm:text-[1.75rem]">
           My stack, right now
         </h1>
@@ -34,7 +39,9 @@ export default function StackPage() {
       <div className="mt-12 flex flex-col gap-10">
         {stack.map((group, g) => (
           <section key={group.title} className="reveal" style={delay(g + 1)}>
-            <h2 className="mb-2 text-[13px] text-muted-foreground">{group.title}</h2>
+            <h2 className="mb-2 text-[13px] text-muted-foreground">
+              {group.title}
+            </h2>
             <ul className="-mx-3 flex flex-col">
               {group.items.map((item, i) => (
                 <li key={item.name}>
@@ -51,8 +58,12 @@ export default function StackPage() {
                       <Art kind={item.kind} />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
-                      <span className="glow-text text-[17px] text-foreground">{item.name}</span>
-                      <span className="text-[15px] font-light text-muted-foreground">{item.use}</span>
+                      <span className="glow-text text-[17px] text-foreground">
+                        {item.name}
+                      </span>
+                      <span className="text-[15px] font-light text-muted-foreground">
+                        {item.use}
+                      </span>
                     </span>
                   </a>
                 </li>
