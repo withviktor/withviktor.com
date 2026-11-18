@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="relative font-sans">
         <Providers>
-          <div className="isolate relative flex min-h-svh flex-col">{children}</div>
+          <div className="screen-scale isolate relative flex min-h-svh flex-col">{children}</div>
           <EasterEggs />
         </Providers>
       </body>

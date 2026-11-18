@@ -57,6 +57,14 @@ function indentAfter(code: string, index: number) {
   return code.slice(index + 1).match(/^ */)?.[0] ?? "";
 }
 
+/** A random snippet index, never the same as `current`. */
+function randomSnippet(current = -1) {
+  if (snippets.length < 2) return 0;
+  let next = current;
+  while (next === current) next = Math.floor(Math.random() * snippets.length);
+  return next;
+}
+
 export function CodeTyper({ children }: { children: React.ReactElement }) {
   const [round, setRound] = useState(0);
   const [typed, setTyped] = useState("");
@@ -67,7 +75,7 @@ export function CodeTyper({ children }: { children: React.ReactElement }) {
   const [now, setNow] = useState(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  const snippet = snippets[round % snippets.length];
+  const snippet = snippets[round];
   const target = snippet.code;
   const done = finishedAt !== null;
 
@@ -114,7 +122,7 @@ export function CodeTyper({ children }: { children: React.ReactElement }) {
     if (done) {
       if (e.key === "Enter") {
         e.preventDefault();
-        reset(round + 1);
+        reset(randomSnippet(round));
       }
       return;
     }
@@ -133,12 +141,12 @@ export function CodeTyper({ children }: { children: React.ReactElement }) {
     <Dialog
       onOpenChange={(open) => {
         if (!open) return;
-        reset(round);
+        reset(randomSnippet());
         foundEgg("typer"); // finding the game is the secret
       }}
     >
       <DialogTrigger render={children} />
-      <DialogPopup initialFocus={inputRef} className="sm:max-w-xl">
+      <DialogPopup initialFocus={inputRef} className="screen-scale sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold tracking-tight">Type the code</DialogTitle>
           <DialogDescription>
@@ -201,7 +209,7 @@ export function CodeTyper({ children }: { children: React.ReactElement }) {
               <Button variant="ghost" size="sm" className="rounded-full" onClick={() => reset(round)}>
                 Restart
               </Button>
-              <Button size="sm" className="rounded-full" onClick={() => reset(round + 1)}>
+              <Button size="sm" className="rounded-full" onClick={() => reset(randomSnippet(round))}>
                 Next snippet
               </Button>
             </div>

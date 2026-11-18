@@ -131,7 +131,7 @@ export function Achievements() {
       key={toast.id}
       role="status"
       aria-live="polite"
-      className="achievement fixed inset-x-0 bottom-6 z-[80] flex justify-center px-4"
+      className="achievement screen-scale fixed inset-x-0 bottom-6 z-[80] flex justify-center px-4"
     >
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>

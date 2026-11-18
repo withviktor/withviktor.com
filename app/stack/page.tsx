@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { ChevronLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { Art } from "@/components/tiles";
-import { Button } from "@/components/ui/button";
 import { site, stack } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,16 +18,9 @@ export default function StackPage() {
       <header className="reveal" style={delay(0)}>
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="group -ml-0.5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <Button
-            variant="outline"
-            size="icon-lg"
-            aria-label="Back to home"
-            className="-ml-1 rounded-full text-muted-foreground transition-[color,translate] before:shadow-none! group-hover:-translate-x-0.5 group-hover:text-foreground"
-          >
-            <ChevronLeftIcon className="size-5" />
-          </Button>
+          <ArrowLeftIcon className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           Return to home
         </Link>
         <h1 className="mt-8 text-[1.4rem] leading-snug font-light tracking-[-0.02em] text-foreground/85 sm:text-[1.75rem]">

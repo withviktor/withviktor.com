@@ -627,3 +627,9 @@ html.glow .link {
     animation: none;
   }
 }
+
+/* ── Big screens: scale the whole design up so it never looks tiny (e.g. on 4K) ── */
+@media (min-width: 1600px) { .screen-scale { zoom: 1.15; } }
+@media (min-width: 1920px) { .screen-scale { zoom: 1.3; } }
+@media (min-width: 2400px) { .screen-scale { zoom: 1.5; } }
+@media (min-width: 3200px) { .screen-scale { zoom: 1.8; } }
