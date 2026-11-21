@@ -8,7 +8,6 @@ import { Art } from "@/components/tiles";
 import { site, type Tile } from "@/lib/site";
 
 const SECRET = "hej";
-const PIXEL_SECRET = "pixel";
 
 const kinds: Tile["kind"][] = [
   "hej", "swift", "typescript", "react", "nextjs", "express", "trpc", "betterauth", "stripe", "railway",
@@ -33,43 +32,10 @@ function greet() {
     `%cI'm ${site.name}, a software engineer building Hej Studio and my own apps.\nLike poking around? Say hi: ${site.email}`,
     body,
   );
-  console.log(`%cPsst… close DevTools and type "${SECRET}" anywhere on the page. Then try "${PIXEL_SECRET}".\nAnd that empty slot? Click it. A lot.\n4 secrets in total. Find them all.`, hint);
+  console.log(`%cPsst… close DevTools and type "${SECRET}" anywhere on the page.\nAnd that empty slot? Click it. A lot.\n3 secrets in total. Find them all.`, hint);
 }
 
-/** Loads Hej Pixel ahead of time, so switching modes never waits on the network. */
-function loadPixelFont() {
-  const family = getComputedStyle(document.documentElement).getPropertyValue("--font-pixel").trim();
-  return family ? document.fonts.load(`16px ${family}`).catch(() => undefined) : Promise.resolve();
-}
-
-/** Easter egg #3: type "pixel" to flip the site into a pixel-art look (and again to flip back). */
-async function togglePixelMode() {
-  const root = document.documentElement;
-  const turnOn = !root.classList.contains("pixel");
-  if (turnOn) {
-    await loadPixelFont();
-    foundEgg("pixel");
-  }
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    root.classList.toggle("pixel", turnOn);
-  } else {
-    // A quick blue pixel flash covers the switch.
-    const wipe = document.createElement("div");
-    wipe.className = "pixel-wipe";
-    wipe.setAttribute("aria-hidden", "true");
-    document.body.appendChild(wipe);
-    setTimeout(() => root.classList.toggle("pixel", turnOn), 160);
-    setTimeout(() => wipe.remove(), 480);
-  }
-
-  console.log(
-    `%c${turnOn ? 'PIXEL MODE ON. Type "pixel" again to go back.' : "Back to HD."}`,
-    "font: 600 13px/1.6 monospace; color: #2c4be9;",
-  );
-}
-
-/** Easter egg #4: click the empty "next app" slot five times and everything glows. */
+/** Easter egg #3: click the empty "next app" slot five times and everything glows. */
 const GLOW_CLICKS = 5;
 const GLOW_GAP = 900; // ms allowed between clicks
 const GLOW_FOR = 9000; // ms the glow lasts
@@ -283,14 +249,11 @@ export function EasterEggs() {
       const t = e.target as HTMLElement | null;
       if (t?.closest("input, textarea, select, [contenteditable='true']")) return;
       if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
-      buffer = (buffer + e.key.toLowerCase()).slice(-8);
+      buffer = (buffer + e.key.toLowerCase()).slice(-SECRET.length);
       if (buffer.endsWith(SECRET)) {
         buffer = "";
         setRun((n) => n + 1);
         foundEgg("hej");
-      } else if (buffer.endsWith(PIXEL_SECRET)) {
-        buffer = "";
-        togglePixelMode();
       }
     };
     let clicks = 0;
@@ -320,10 +283,6 @@ export function EasterEggs() {
         unlockMadman();
       }
     };
-
-    // Warm up the pixel font once the page is idle.
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
-    idle(() => void loadPixelFont());
 
     window.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);

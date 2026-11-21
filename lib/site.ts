@@ -4,7 +4,7 @@ export const site = {
   name: "Viktor Čierňava",
   url: "https://withviktor.com",
   description:
-    "Viktor Čierňava is a software engineer building Hej Studio, a development company, and independent apps with Swift and TypeScript.",
+    "Viktor Čierňava is a software engineer building Hej Studio, a software studio, and independent apps with Swift and TypeScript.",
   avatar: "/avatar.jpg",
   email: "business@withviktor.com",
   studio: "https://hej.studio",
@@ -23,7 +23,7 @@ export type Tile = {
 };
 
 export const studioTiles: Tile[] = [
-  { kind: "hej", label: "Hej Studio · Software development", href: "https://hej.studio" },
+  { kind: "hej", label: "Hej Studio · Software studio", href: "https://hej.studio" },
 ];
 
 export const appTiles: Tile[] = [

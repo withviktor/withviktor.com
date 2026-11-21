@@ -3,7 +3,6 @@
 import {
   CloudRainIcon,
   CrownIcon,
-  Gamepad2Icon,
   KeyboardIcon,
   type LucideIcon,
   SparklesIcon,
@@ -19,7 +18,6 @@ import { cn } from "@/lib/utils";
 export const EGGS = [
   { id: "typer", label: "Found the game", icon: KeyboardIcon },
   { id: "hej", label: "Made it rain", icon: CloudRainIcon },
-  { id: "pixel", label: "Went pixel", icon: Gamepad2Icon },
   { id: "glow", label: "Made it glow", icon: SparklesIcon },
 ] as const;
 
@@ -44,7 +42,12 @@ type Saved = { found: EggId[]; complete: boolean };
 function load(): Saved {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return { found: [], complete: false, ...JSON.parse(raw) };
+    if (raw) {
+      const saved = { found: [], complete: false, ...JSON.parse(raw) } as Saved;
+      // Ignore secrets that no longer exist (e.g. the old "pixel" mode).
+      saved.found = saved.found.filter((id) => EGGS.some((egg) => egg.id === id));
+      return saved;
+    }
   } catch {}
   return { found: [], complete: false };
 }

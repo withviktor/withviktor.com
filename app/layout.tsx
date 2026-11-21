@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 import { EasterEggs } from "@/components/easter-eggs";
 import { Providers } from "@/components/providers";
@@ -9,9 +8,6 @@ import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
-// Hej Pixel, the Hej Studio font. Only used by the "pixel" Easter egg, so it isn't preloaded;
-// components/easter-eggs.tsx warms it up in the background instead.
-const pixel = localFont({ src: "./fonts/hej-pixel.otf", variable: "--font-pixel", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -70,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", inter.variable, mono.variable, pixel.variable)}
+      className={cn("antialiased", inter.variable, mono.variable)}
     >
       <body className="relative font-sans">
         <Providers>
