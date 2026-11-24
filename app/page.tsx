@@ -46,7 +46,7 @@ const personSchema = {
       email: `mailto:${site.email}`,
       jobTitle: "Software Engineer",
       worksFor: { "@type": "Organization", name: "Hej Studio", url: site.studio },
-      knowsAbout: ["Swift", "TypeScript", "React", "Next.js", "Express", "tRPC"],
+      knowsAbout: ["Swift", "TypeScript", "React", "Next.js", "Convex", "Supabase"],
       sameAs: socialTiles.map((t) => t.href).filter(Boolean),
     },
     {

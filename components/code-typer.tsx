@@ -23,10 +23,11 @@ const snippets = [
 }`,
   },
   {
-    lang: "tRPC",
-    code: `export const appRouter = router({
-  hello: publicProcedure.query(() => "hej"),
-});`,
+    lang: "Supabase",
+    code: `const { data } = await supabase
+  .from("apps")
+  .select("name")
+  .eq("status", "shipped");`,
   },
   {
     lang: "Convex",

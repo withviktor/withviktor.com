@@ -15,9 +15,9 @@ export type Tile = {
   kind:
     | "hej" | "next"
     | "x" | "github" | "linkedin" | "instagram" | "youtube"
-    | "swift" | "typescript" | "react" | "nextjs" | "express" | "trpc" | "betterauth"
-    | "codex" | "stripe" | "railway" | "claudecode" | "mobbin" | "wisprflow"
-    | "convex" | "supabase" | "firebase" | "posthog";
+    | "swift" | "typescript" | "react" | "nextjs" | "railway"
+    | "convex" | "supabase" | "stripe" | "posthog"
+    | "codex" | "claudecode" | "mobbin" | "wisprflow";
   label: string;
   href?: string;
 };
@@ -44,45 +44,31 @@ export type StackItem = { kind: Tile["kind"]; name: string; use: string; href: s
 
 export const stack: { title: string; items: StackItem[] }[] = [
   {
-    title: "Apple",
+    title: "What powers my apps",
     items: [
       { kind: "swift", name: "Swift", use: "Native apps for Apple platforms", href: "https://developer.apple.com/swift/" },
-    ],
-  },
-  {
-    title: "Web",
-    items: [
       { kind: "typescript", name: "TypeScript", use: "For everything", href: "https://www.typescriptlang.org" },
       { kind: "react", name: "React", use: "Frontend", href: "https://react.dev" },
       { kind: "nextjs", name: "Next.js", use: "When the project needs it", href: "https://nextjs.org" },
-    ],
-  },
-  {
-    title: "Backend",
-    items: [
-      { kind: "express", name: "Express", use: "Server", href: "https://expressjs.com" },
-      { kind: "trpc", name: "tRPC", use: "Connects it all, because it's cool", href: "https://trpc.io" },
-      { kind: "betterauth", name: "Better Auth", use: "Authentication", href: "https://www.better-auth.com" },
+      { kind: "convex", name: "Convex", use: "Reactive backend", href: "https://www.convex.dev" },
+      { kind: "supabase", name: "Supabase", use: "Postgres database", href: "https://supabase.com" },
       { kind: "stripe", name: "Stripe", use: "Payments", href: "https://stripe.com" },
-      { kind: "railway", name: "Railway", use: "Hosting", href: "https://railway.com" },
+      { kind: "posthog", name: "PostHog", use: "Product analytics", href: "https://posthog.com" },
+      { kind: "railway", name: "Railway", use: "Hosting, frontend and backend", href: "https://railway.com" },
     ],
   },
   {
-    title: "Tools",
+    title: "Tools I build with",
     items: [
       { kind: "claudecode", name: "Claude Code", use: "Coding alongside AI", href: "https://claude.com/claude-code" },
       { kind: "codex", name: "Codex", use: "OpenAI's coding app, now and then", href: "https://openai.com/codex/" },
-      { kind: "mobbin", name: "Mobbin", use: "Design inspiration", href: "https://mobbin.com" },
-      { kind: "wisprflow", name: "Wispr Flow", use: "Dictation", href: "https://wisprflow.ai" },
     ],
   },
   {
-    title: "On my radar",
+    title: "Ease of life",
     items: [
-      { kind: "convex", name: "Convex", use: "Reactive TypeScript backend", href: "https://www.convex.dev" },
-      { kind: "supabase", name: "Supabase", use: "Postgres with extras", href: "https://supabase.com" },
-      { kind: "firebase", name: "Firebase", use: "Push and crash reports for iOS", href: "https://firebase.google.com" },
-      { kind: "posthog", name: "PostHog", use: "Product analytics", href: "https://posthog.com" },
+      { kind: "mobbin", name: "Mobbin", use: "Design inspiration", href: "https://mobbin.com" },
+      { kind: "wisprflow", name: "Wispr Flow", use: "Dictation", href: "https://wisprflow.ai" },
     ],
   },
 ];

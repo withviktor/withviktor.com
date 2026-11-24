@@ -10,7 +10,7 @@ import { site, type Tile } from "@/lib/site";
 const SECRET = "hej";
 
 const kinds: Tile["kind"][] = [
-  "hej", "swift", "typescript", "react", "nextjs", "express", "trpc", "betterauth", "stripe", "railway",
+  "hej", "swift", "typescript", "react", "nextjs", "convex", "supabase", "stripe", "posthog", "railway",
   "claudecode", "codex", "mobbin", "wisprflow", "github", "instagram", "youtube", "linkedin", "x",
 ];
 

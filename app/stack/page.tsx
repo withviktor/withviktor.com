@@ -6,7 +6,7 @@ import { site, stack } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Stack",
-  description: `The languages, frameworks and tools ${site.name} builds with: Swift, TypeScript, React, Next.js, Express, tRPC and more.`,
+  description: `The languages, frameworks and tools ${site.name} builds with: Swift, TypeScript, React, Next.js, Convex, Supabase and more.`,
   alternates: { canonical: "/stack" },
 };
 
