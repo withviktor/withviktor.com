@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
           {site.name}
         </div>
         <div style={{ marginTop: 14, fontSize: 36, color: "#6e6e73", letterSpacing: "-0.01em" }}>
-          Software engineer building Hej Studio and my own apps.
+          Software engineer, building what feels right.
         </div>
         <div style={{ marginTop: 56, fontSize: 26, color: "#86868b" }}>withviktor.com</div>
       </div>

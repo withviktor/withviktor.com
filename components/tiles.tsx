@@ -1,4 +1,4 @@
-import { SparklesIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import {
   siClaude,
   siGithub,
@@ -16,7 +16,6 @@ import {
   siYoutube,
 } from "simple-icons";
 import { openaiPath } from "@/components/logos/openai";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Tile } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -83,66 +82,10 @@ export function Art({ kind }: { kind: Tile["kind"] }) {
     );
   }
 
-  // "next": an empty slot for the next app. Dashes, glow and sparkle live in globals.css (.magic-tile).
+  // "next": the app that isn't out yet. A blank icon, waiting for its artwork.
   return (
-    <span className="magic-tile grid size-10 place-items-center">
-      <svg width="0" height="0" className="absolute" aria-hidden>
-        <defs>
-          <linearGradient id="magic-stroke" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff9a5c" />
-            <stop offset="0.35" stopColor="#ff5fa2" />
-            <stop offset="0.65" stopColor="#b06bff" />
-            <stop offset="1" stopColor="#3fa8ff" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <SparklesIcon className="magic-icon relative size-5" stroke="url(#magic-stroke)" strokeWidth={2} />
-    </span>
-  );
-}
-
-// Each tile starts slightly tilted; the whole stack straightens and spreads on hover.
-const tilts = ["-6deg", "4deg", "-3deg", "6deg"];
-
-export function TileStack({ tiles, className }: { tiles: Tile[]; className?: string }) {
-  return (
-    <span className={cn("group/stack inline-flex items-center align-middle", className)}>
-      {tiles.map((t, i) => {
-        const tile = (
-          <span
-            className="block rotate-(--tilt) transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/stack:rotate-0 hover:!-translate-y-1 hover:!scale-110"
-            style={{ "--tilt": tilts[i % tilts.length] } as React.CSSProperties}
-          >
-            <Art kind={t.kind} />
-          </span>
-        );
-        const wrap = cn(
-          "tile-wrap relative block transition-[margin] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] outline-none focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-ring rounded-[11px]",
-          i > 0 && "-ml-2 group-hover/stack:ml-1.5",
-        );
-        return (
-          <Tooltip key={t.kind}>
-            <TooltipTrigger
-              style={{ zIndex: i + 1 }}
-              render={
-                t.href ? (
-                  <a href={t.href} target="_blank" rel="noopener noreferrer" aria-label={t.label} className={wrap} />
-                ) : (
-                  <span tabIndex={0} aria-label={t.label} className={wrap} />
-                )
-              }
-            >
-              {tile}
-            </TooltipTrigger>
-            <TooltipPopup
-              sideOffset={8}
-              className="rounded-full border-0 bg-neutral-900/90 px-1 text-white backdrop-blur-md before:hidden dark:bg-white/90 dark:text-neutral-900"
-            >
-              {t.label}
-            </TooltipPopup>
-          </Tooltip>
-        );
-      })}
+    <span className={cn(base, "bg-gradient-to-b from-white to-[#e8e8ed] text-[#86868b] dark:from-[#2c2c2e] dark:to-[#1d1d1f]")}>
+      <PlusIcon aria-hidden className="size-5" strokeWidth={2} />
     </span>
   );
 }

@@ -2,16 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "gradient-text",
-        "value": "*",
-        "files": [
-          "app/globals.css"
-        ],
-        "createdAt": "2026-11-24T16:44:28.906Z",
-        "reason": "user requested: the glow Easter egg (5 clicks on the empty slot) makes the name and links shine with a rainbow gradient, plus the gradient click counter; hidden unless triggered"
-      }
-    ]
+    "ignoreValues": []
   }
 }
