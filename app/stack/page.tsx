@@ -1,68 +1,59 @@
 import type { Metadata } from "next";
-import { ArrowLeftIcon } from "lucide-react";
-import Link from "next/link";
 import { Art } from "@/components/tiles";
 import { site, stack } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Stack",
+  title: "Stack · Tech Specs",
   description: `The languages, frameworks and tools ${site.name} builds with: Swift, TypeScript, React, Next.js, Convex, Supabase and more.`,
   alternates: { canonical: "/stack" },
 };
 
 const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
+/** Laid out like an Apple Tech Specs page: a category on the left, the details on the right, hairlines between. */
 export default function StackPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-7 pt-20 pb-24 sm:pt-36">
-      <header className="reveal" style={delay(0)}>
-        <Link
-          href="/"
-          className="group -ml-0.5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeftIcon className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-          Return to home
-        </Link>
-        <h1 className="mt-8 text-[1.4rem] leading-snug font-light tracking-[-0.02em] text-foreground/85 sm:text-[1.75rem]">
-          My stack, right now
-        </h1>
-      </header>
+    <main>
+      {/* Local nav bar, like the product name bar under Apple's global nav */}
+      <div className="border-b border-hairline/70">
+        <div className="mx-auto flex h-[52px] max-w-[1024px] items-center px-4 sm:px-[22px]">
+          <p className="text-[21px] font-semibold tracking-[0.011em]">Stack</p>
+        </div>
+      </div>
 
-      <div className="mt-12 flex flex-col gap-10">
+      <div className="mx-auto max-w-[1024px] px-4 sm:px-[22px]">
+        <header className="reveal border-b border-hairline/70 pt-12 pb-10 sm:pt-16 sm:pb-14" style={delay(0)}>
+          <h1 className="text-[40px] leading-[1.1] font-semibold sm:text-[56px] sm:leading-[1.07]">Tech Specs</h1>
+          <p className="mt-3 text-[17px] text-muted-foreground">What I build with, right now.¹</p>
+        </header>
+
         {stack.map((group, g) => (
-          <section key={group.title} className="reveal" style={delay(g + 1)}>
-            <h2 className="mb-2 text-[13px] text-muted-foreground">
+          <section
+            key={group.title}
+            aria-labelledby={`spec-${g}`}
+            className="reveal grid gap-6 border-b border-hairline/70 py-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] sm:gap-8 sm:py-12"
+            style={delay(g + 1)}
+          >
+            <h2 id={`spec-${g}`} className="text-[24px] leading-[1.17] font-semibold tracking-[0.009em] sm:text-[28px] sm:leading-[1.14]">
               {group.title}
             </h2>
-            <ul className="-mx-3 flex flex-col">
-              {group.items.map((item, i) => (
+            <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-3">
+              {group.items.map((item) => (
                 <li key={item.name}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl px-3 py-2.5 transition-colors hover:bg-accent"
-                  >
-                    <span
-                      className="tile-wrap relative rounded-[11px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110"
-                      style={{ rotate: i % 2 ? "3deg" : "-3deg" }}
-                    >
-                      <Art kind={item.kind} />
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
-                      <span className="glow-text text-[17px] text-foreground">
-                        {item.name}
-                      </span>
-                      <span className="text-[15px] font-light text-muted-foreground">
-                        {item.use}
-                      </span>
-                    </span>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="group block">
+                    <Art kind={item.kind} />
+                    <p className="mt-4 text-[17px] font-semibold group-hover:text-link group-hover:underline">{item.name}</p>
+                    <p className="mt-1 text-[14px] leading-[1.43] text-muted-foreground">{item.use}</p>
                   </a>
                 </li>
               ))}
             </ul>
           </section>
         ))}
+
+        <p className="py-10 text-[12px] leading-[1.33] text-muted-foreground">
+          1. Tools change. This page lists what I use today, and is updated as that changes.
+        </p>
       </div>
     </main>
   );

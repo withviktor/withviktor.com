@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { EasterEggs } from "@/components/easter-eggs";
 import { Providers } from "@/components/providers";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -70,8 +71,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="relative font-sans">
         <Providers>
-          <div className="screen-scale isolate relative flex min-h-svh flex-col">{children}</div>
-          <EasterEggs />
+          <div className="screen-scale isolate relative flex min-h-svh flex-col">
+            <SiteNav />
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
+          </div>
         </Providers>
       </body>
     </html>
