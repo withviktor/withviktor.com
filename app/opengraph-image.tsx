@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
 // The preview card shown when the site is shared (iMessage, Slack, X, LinkedIn…).
-export const alt = `${site.name}, software engineer`;
+export const alt = `${site.name}, web designer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
           {site.name}
         </div>
         <div style={{ marginTop: 14, fontSize: 36, color: "#6e6e73", letterSpacing: "-0.01em" }}>
-          Software engineer, building what feels right.
+          Web designer, building what feels right.
         </div>
         <div style={{ marginTop: 56, fontSize: 26, color: "#86868b" }}>withviktor.com</div>
       </div>
