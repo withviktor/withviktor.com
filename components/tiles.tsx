@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, ShoppingBagIcon } from "lucide-react";
 import {
   siClaude,
   siGithub,
@@ -78,6 +78,15 @@ export function Art({ kind }: { kind: Tile["kind"] }) {
       <span className={base}>
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny static icon */}
         <img src={image} alt="" className="size-full object-cover" />
+      </span>
+    );
+  }
+
+  // "shop": a client's online shop, for case studies.
+  if (kind === "shop") {
+    return (
+      <span className={cn(base, "bg-gradient-to-b from-[#ff9f0a] to-[#ff6b00] text-white")}>
+        <ShoppingBagIcon aria-hidden className="size-5" strokeWidth={2} />
       </span>
     );
   }

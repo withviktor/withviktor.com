@@ -13,7 +13,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Software engineer`,
+    default: `${site.name} · Web designer`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -23,19 +23,20 @@ export const metadata: Metadata = {
   keywords: [
     site.name,
     "Viktor Ciernava",
-    "Viktor Čierňava software engineer",
+    "Viktor Čierňava web designer",
     "Hej Studio",
     "withviktor",
-    "software engineer Czech Republic",
-    "Swift developer",
-    "TypeScript developer",
+    "web designer Ostrava",
+    "web design Czech Republic",
+    "online shop design",
+    "iPhone app developer",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} · Software engineer`,
+    title: `${site.name} · Web designer`,
     description: site.description,
     locale: "en_US",
     firstName: "Viktor",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} · Software engineer`,
+    title: `${site.name} · Web designer`,
     description: site.description,
     creator: "@withviktor_",
   },

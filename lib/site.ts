@@ -4,7 +4,7 @@ export const site = {
   name: "Viktor Čierňava",
   url: "https://withviktor.com",
   description:
-    "Viktor Čierňava is a software engineer building Hej Studio, a software studio, and independent apps with Swift and TypeScript.",
+    "Viktor Čierňava is a web designer from Ostrava. He runs Hej Studio, a studio for websites, online shops and marketing,.",
   avatar: "/avatar.jpg",
   email: "business@withviktor.com",
   studio: "https://hej.studio",
@@ -13,7 +13,7 @@ export const site = {
 // The tiles that sit inline with the text. `kind` picks the artwork in components/tiles.tsx.
 export type Tile = {
   kind:
-    | "hej" | "next"
+    | "hej" | "shop" | "next"
     | "x" | "github" | "linkedin" | "instagram" | "youtube"
     | "swift" | "typescript" | "react" | "nextjs" | "railway"
     | "convex" | "supabase" | "stripe" | "posthog"

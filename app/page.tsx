@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, ChevronRightIcon, CodeIcon, MailIcon, SmartphoneIcon, UserRoundIcon } from "lucide-react";
+import { ArrowUpRightIcon, BadgeCheckIcon, ChevronRightIcon, KeyRoundIcon, MailIcon, MessagesSquareIcon, TrendingUpIcon } from "lucide-react";
 import Link from "next/link";
 import { Art } from "@/components/tiles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,9 +20,10 @@ const personSchema = {
       url: site.url,
       image: `${site.url}${site.avatar}`,
       email: `mailto:${site.email}`,
-      jobTitle: "Software Engineer",
+      jobTitle: "Web Designer",
       worksFor: { "@type": "Organization", name: "Hej Studio", url: site.studio },
-      knowsAbout: ["Swift", "TypeScript", "React", "Next.js", "Convex", "Supabase"],
+      address: { "@type": "PostalAddress", addressLocality: "Ostrava", addressCountry: "CZ" },
+      knowsAbout: ["Web design", "Online shops", "Marketing", "Swift", "TypeScript", "React", "Next.js"],
       sameAs: socialTiles.map((t) => t.href).filter(Boolean),
     },
     {
@@ -66,30 +67,29 @@ function SectionTitle({ id, title, tagline, as: Tag = "h2" }: { id?: string; tit
 // The icon row under the header: Apple's category strip, as a way into everything here.
 const shortcuts: { kind: Tile["kind"]; label: string; href: string }[] = [
   { kind: "hej", label: "Hej Studio", href: site.studio },
-  { kind: "next", label: "New app", href: "#latest" },
   ...socialTiles.map((t) => ({ kind: t.kind, label: t.platform ?? t.label, href: t.href! })),
 ];
 
 // "The latest." shelf.
 const latest = [
   {
-    eyebrow: "Now building",
+    eyebrow: "Web design studio",
     title: "Hej Studio",
-    tagline: "Software, built for your business.",
-    note: "Apps and web products, made to order.",
+    tagline: "Websites, online shops and marketing.",
+    note: "For startups and small businesses. From Ostrava, for anywhere.",
     href: site.studio,
     cta: "Visit Hej Studio",
     kind: "hej" as const,
     dark: true,
   },
   {
-    eyebrow: "Coming soon",
-    title: "Something new",
-    tagline: "An app of my own.",
-    note: "Doing my own thing. Seeing where it leads.",
-    href: "#contact",
-    cta: "Follow along",
-    kind: "next" as const,
+    eyebrow: "Selected work",
+    title: "Koutek Beth",
+    tagline: "A shop for children's card sets.",
+    note: "Parents find the right set in seconds, and buy it as an instant PDF or a printed pack.",
+    href: `${site.studio}/work/koutek-beth`,
+    cta: "Read the case study",
+    kind: "shop" as const,
   },
   {
     eyebrow: "Tech specs",
@@ -104,10 +104,10 @@ const latest = [
 
 // "The difference." Each card leads with one highlighted phrase, as on the Apple Store.
 const reasons = [
-  { icon: SmartphoneIcon, color: "text-[#0071e3] dark:text-[#2997ff]", lead: "Native apps,", rest: "written in Swift for iPhone, iPad and Mac." },
-  { icon: CodeIcon, color: "text-[#bf4800] dark:text-[#ff8a3d]", lead: "One language", rest: "for the web, from interface to database: TypeScript." },
-  { icon: UserRoundIcon, color: "text-[#008009] dark:text-[#30d158]", lead: "One person,", rest: "from the first idea to launch day. No handoffs." },
-  { icon: MailIcon, color: "text-[#a83ac8] dark:text-[#bf5af2]", lead: "Talk to the builder.", rest: "Every email reaches the person writing the code." },
+  { icon: MessagesSquareIcon, color: "text-[#0071e3] dark:text-[#2997ff]", lead: "Straight to the maker.", rest: "You talk to the person designing your site, from the first call to launch." },
+  { icon: BadgeCheckIcon, color: "text-[#bf4800] dark:text-[#ff8a3d]", lead: "A fixed price,", rest: "agreed before we start and written into the proposal." },
+  { icon: KeyRoundIcon, color: "text-[#008009] dark:text-[#30d158]", lead: "Everything is yours.", rest: "The site, the accounts and the data, from day one." },
+  { icon: TrendingUpIcon, color: "text-[#a83ac8] dark:text-[#bf5af2]", lead: "Still here after launch,", rest: "with a clear report every month on what worked." },
 ];
 
 export default function Home() {
@@ -122,7 +122,7 @@ export default function Home() {
       <header className="mx-auto flex max-w-[1024px] flex-col gap-8 px-4 pt-12 pb-10 sm:px-[22px] md:flex-row md:items-end md:justify-between md:pt-20 md:pb-14">
         <div className="reveal" style={delay(0)}>
           <h1 className="max-w-[18ch] text-[40px] leading-[1.1] font-semibold tracking-[0] text-balance sm:text-[48px] sm:leading-[1.08] sm:tracking-[-0.003em]">
-            Viktor Čierňava. <span className="text-muted-foreground">Software engineer, building what&nbsp;feels&nbsp;right.</span>
+            Viktor Čierňava. <span className="text-muted-foreground">Web designer, building what feels right.</span>
           </h1>
         </div>
         <ul className="reveal flex shrink-0 flex-col gap-4 text-[14px] leading-[1.3]" style={delay(1)}>
@@ -132,7 +132,7 @@ export default function Home() {
               <AvatarFallback>VČ</AvatarFallback>
             </Avatar>
             <span>
-              <span className="block font-semibold">Need something built?</span>
+              <span className="block font-semibold">Need a website or shop?</span>
               <A href={site.studio} className="link">
                 Work with Hej Studio
                 <ArrowUpRightIcon aria-hidden className="ml-0.5 inline size-[0.9em] -translate-y-px" />
@@ -210,7 +210,7 @@ export default function Home() {
       {/* The difference. */}
       <section aria-labelledby="difference" className="pt-14 sm:pt-20">
         <div className="mx-auto max-w-[1024px] px-4 sm:px-[22px]">
-          <SectionTitle id="difference" title="Why work with me." tagline="Small team of one. Big on the details." />
+          <SectionTitle id="difference" title="Why work with me." tagline="A partner, not a supplier." />
         </div>
         <ul className="no-scrollbar mx-auto mt-8 flex max-w-[1024px] snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-8 sm:px-[22px] lg:grid lg:grid-cols-4 lg:overflow-visible">
           {reasons.map((r) => (
@@ -231,7 +231,7 @@ export default function Home() {
       <section aria-labelledby="contact" className="scroll-mt-11 pt-14 pb-20 sm:pt-20 sm:pb-28">
         <div className="mx-auto max-w-[1024px] px-4 sm:px-[22px]">
           <SectionTitle id="contact" title="Say hello." tagline="However you like." />
-          <ul className="mt-8 grid overflow-hidden rounded-[18px] bg-tile shadow-[2px_4px_12px_rgb(0_0_0/0.08)] sm:grid-cols-2">
+          <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[18px] bg-tile shadow-[2px_4px_12px_rgb(0_0_0/0.08)] sm:grid-cols-2">
             <li className="border-b border-hairline/70 sm:col-span-2">
               <A href={`mailto:${site.email}`} className="group flex items-center gap-4 p-5 sm:p-6">
                 <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-[#0071e3] text-white">
@@ -241,10 +241,11 @@ export default function Home() {
                   <span className="block text-[17px] font-semibold">Email</span>
                   <span className="block truncate text-[14px] text-muted-foreground">{site.email}</span>
                 </span>
-                <span className="text-[17px] text-link group-hover:underline">
+                <span className="hidden text-[17px] text-link group-hover:underline sm:inline">
                   Write
                   <Chevron />
                 </span>
+                <ChevronRightIcon aria-hidden className="size-4 text-muted-foreground sm:hidden" />
               </A>
             </li>
             {socialTiles.map((t, i) => (

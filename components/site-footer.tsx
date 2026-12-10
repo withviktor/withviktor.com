@@ -38,7 +38,7 @@ export function SiteFooter() {
     <footer className="bg-surface text-[12px] leading-[1.33] tracking-[-0.01em] text-muted-foreground">
       <div className="mx-auto max-w-[1024px] px-4 pt-4 pb-5 sm:px-[22px]">
         <p className="border-b border-hairline pb-4">
-          Software for your business is built at{" "}
+          Websites, online shops and marketing are made at{" "}
           <a href={site.studio} target="_blank" rel="noopener noreferrer" className="link">
             Hej Studio
           </a>
