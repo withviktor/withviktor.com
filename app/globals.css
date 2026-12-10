@@ -207,7 +207,7 @@
   --accent-foreground: var(--color-neutral-100);
   --background: #000000;
   --border: --alpha(var(--color-white) / 8%);
-  --surface: #161617;
+  --surface: #000000;
   --tile: #1d1d1f;
   --link: #2997ff;
   --action: #0071e3;
@@ -251,6 +251,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Apple's 17px body text. Set here, not on <html>, so 1rem stays 16px and Tailwind spacing stays true (44px nav). */
+    font-size: 17px;
   }
   code, kbd, samp, pre {
     font-family: var(--font-mono);
@@ -258,7 +260,6 @@
   html {
     --font-heading: var(--font-sans);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans), system-ui, sans-serif;
-    font-size: 17px;
     letter-spacing: -0.022em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -339,13 +340,6 @@
   letter-spacing: 0.007em;
 }
 
-/* Translucent global nav */
-.global-nav {
-  background: color-mix(in srgb, var(--background) 80%, transparent);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
-
 /* ── Big screens: scale the whole design up so it never looks tiny (e.g. on 4K) ── */
 @media (min-width: 1600px) { .screen-scale { zoom: 1.15; } }
 @media (min-width: 1920px) { .screen-scale { zoom: 1.3; } }
@@ -355,3 +349,35 @@
 /* Horizontal shelves scroll without a visible bar, as on apple.com */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Apple's continuous ("squircle") corners ──
+   Browsers that support `corner-shape` (Chrome, Edge) draw the real shape; others get ordinary rounded corners.
+   Icons: an iOS app icon is close to a superellipse with exponent 5, i.e. superellipse(log2 5 = 2.32) at 50%.
+   Cards: a continuous corner runs about 1.5x further along the edge than a circular one, so 18px becomes 28px. */
+@utility rounded-icon {
+  border-radius: 22.5%;
+  @supports (corner-shape: superellipse(2)) {
+    border-radius: 50%;
+    corner-shape: superellipse(2.32);
+  }
+}
+@utility rounded-card {
+  border-radius: 18px;
+  @supports (corner-shape: squircle) {
+    border-radius: 28px;
+    corner-shape: squircle;
+  }
+}
+
+/* ── Keyboard focus ──
+   A blue ring drawn with box-shadow, not outline: outlines keep circular corners around squircle cards,
+   box-shadow follows `corner-shape`. Unlayered, so it wins over the cards' own shadow utilities while focused.
+   The transparent outline keeps focus visible in Windows high-contrast mode. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--action);
+}
+/* Rows inside a clipped list (the contact list) get the ring inside their edges, so it isn't cut off. */
+.focus-inset:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--action);
+}

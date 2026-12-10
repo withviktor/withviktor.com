@@ -57,7 +57,7 @@ const images: Partial<Record<Tile["kind"], string>> = {
 };
 
 const base =
-  "tile grid size-10 place-items-center overflow-hidden rounded-[11px] shadow-[0_1px_2px_rgb(0_0_0/0.08),0_4px_12px_-4px_rgb(0_0_0/0.18)] ring-1 ring-black/5 dark:ring-0";
+  "tile grid size-10 place-items-center overflow-hidden rounded-icon shadow-[0_1px_2px_rgb(0_0_0/0.08),0_4px_12px_-4px_rgb(0_0_0/0.18)] inset-ring inset-ring-black/5 dark:inset-ring-0";
 
 /** The artwork for each tile: app-icon squircles with a soft inner highlight. */
 export function Art({ kind }: { kind: Tile["kind"] }) {

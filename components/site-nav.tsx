@@ -3,22 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { hasLocale, localePath, stripLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-const links = [
-  { href: "/#latest", label: "Latest" },
-  { href: "/#difference", label: "Why me" },
-  { href: "/stack", label: "Stack" },
-  { href: "/#contact", label: "Contact" },
-];
+type Props = {
+  label: string;
+  home: string;
+  links: { href: string; label: string }[];
+  openMenu: string;
+  closeMenu: string;
+  /** The other language: short code for the bar, full name for the phone menu. */
+  switchTo: { short: string; long: string; lang: string };
+};
 
 /**
  * A slim, translucent bar that stays on top, like apple.com's global nav.
  * On phones the links fold into a full-screen menu behind a two-line button, as on apple.com.
  */
-export function SiteNav() {
+export function SiteNav({ label, home, links, openMenu, closeMenu, switchTo }: Props) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+
+  // The same page in the other language. A plain <a> below, so the switch loads a fresh document (<html lang> changes).
+  const switchHref = hasLocale(switchTo.lang) ? localePath(switchTo.lang, stripLocale(pathname)) : "/";
 
   // Close when the route changes (e.g. the back button). Done during render, as React recommends over an effect.
   const [lastPath, setLastPath] = useState(pathname);
@@ -40,13 +47,18 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className={`sticky top-0 z-40 ${open ? "bg-background" : "global-nav border-b border-hairline/60"}`}>
+    <header
+      className={`sticky top-0 z-40 ${
+        // Tailwind's backdrop utilities, not hand-written CSS: the CSS minifier dropped a plain `backdrop-filter`.
+        open ? "bg-background" : "border-b border-hairline/60 bg-background/80 backdrop-blur-[20px] backdrop-saturate-180"
+      }`}
+    >
       <nav
-        aria-label="Main"
+        aria-label={label}
         className="mx-auto flex h-11 max-w-[1024px] items-center justify-between gap-6 px-4 text-[12px] tracking-[-0.01em] sm:px-[22px]"
       >
         <Link
-          href="/"
+          href={home}
           className="text-[14px] font-semibold whitespace-nowrap text-foreground/90 transition-opacity hover:opacity-70"
         >
           {site.name}
@@ -60,11 +72,22 @@ export function SiteNav() {
               </Link>
             </li>
           ))}
+          <li>
+            <a
+              href={switchHref}
+              hrefLang={switchTo.lang}
+              lang={switchTo.lang}
+              aria-label={switchTo.long}
+              className="rounded-full border border-hairline px-2 py-0.5 text-[11px] font-semibold text-foreground/70 transition-colors hover:border-foreground/40 hover:text-foreground"
+            >
+              {switchTo.short}
+            </a>
+          </li>
         </ul>
 
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? closeMenu : openMenu}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
@@ -99,6 +122,17 @@ export function SiteNav() {
                 </Link>
               </li>
             ))}
+            <li className="reveal mt-6" style={{ "--i": links.length } as React.CSSProperties}>
+              <a
+                href={switchHref}
+                hrefLang={switchTo.lang}
+                lang={switchTo.lang}
+                onClick={() => setOpen(false)}
+                className="block py-1.5 text-[17px] text-link"
+              >
+                {switchTo.long}
+              </a>
+            </li>
           </ul>
         </div>
       )}
