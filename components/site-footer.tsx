@@ -1,30 +1,8 @@
 import Link from "next/link";
+import { LanguageLinks } from "@/components/language-links";
+import { getDictionary, getLocale } from "@/lib/dictionaries";
+import { localePath } from "@/lib/i18n";
 import { site, socialTiles } from "@/lib/site";
-
-const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
-  {
-    title: "Explore",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "The latest", href: "/#latest" },
-      { label: "Why work with me", href: "/#difference" },
-      { label: "Tech Specs", href: "/stack" },
-    ],
-  },
-  {
-    title: "Work",
-    links: [
-      { label: "Hej Studio", href: site.studio, external: true },
-      { label: "Email", href: `mailto:${site.email}` },
-    ],
-  },
-  {
-    title: "Follow",
-    links: socialTiles
-      .filter((t) => t.href)
-      .map((t) => ({ label: t.platform ?? t.label, href: t.href!, external: true })),
-  },
-];
 
 /** Cached, so the prerendered shell stays static (Cache Components forbids a bare `new Date()`). */
 async function Year() {
@@ -33,20 +11,48 @@ async function Year() {
 }
 
 /** Dense, quiet footer in columns, as on apple.com. */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const lang = await getLocale();
+  const { footer: t, links } = await getDictionary();
+
+  const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+    {
+      title: t.explore,
+      links: [
+        { label: t.home, href: localePath(lang) },
+        { label: t.latest, href: localePath(lang, "/#latest") },
+        { label: t.difference, href: localePath(lang, "/#difference") },
+        { label: t.stack, href: localePath(lang, "/stack") },
+      ],
+    },
+    {
+      title: t.work,
+      links: [
+        { label: "Hej Studio", href: links.studio, external: true },
+        { label: t.email, href: `mailto:${site.email}` },
+      ],
+    },
+    {
+      title: t.follow,
+      links: socialTiles
+        .filter((s) => s.href)
+        .map((s) => ({ label: s.platform ?? s.label, href: s.href!, external: true })),
+    },
+  ];
+
   return (
-    <footer className="bg-surface text-[12px] leading-[1.33] tracking-[-0.01em] text-muted-foreground">
+    <footer className="border-t border-hairline/60 bg-surface text-[12px] leading-[1.33] tracking-[-0.01em] text-muted-foreground">
       <div className="mx-auto max-w-[1024px] px-4 pt-4 pb-5 sm:px-[22px]">
         <p className="border-b border-hairline pb-4">
-          Websites, online shops and marketing are made at{" "}
-          <a href={site.studio} target="_blank" rel="noopener noreferrer" className="link">
-            Hej Studio
+          {t.lineStart}
+          <a href={links.studio} target="_blank" rel="noopener noreferrer" className="link">
+            {t.lineStudio}
           </a>
-          . Everything else starts with an{" "}
+          {t.lineMiddle}
           <a href={`mailto:${site.email}`} className="link">
-            email
+            {t.lineEmail}
           </a>
-          .
+          {t.lineEnd}
         </p>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-6 py-5 sm:grid-cols-3 md:grid-cols-5">
@@ -72,11 +78,11 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-hairline pt-4 sm:flex-row sm:justify-between">
-          <p>Copyright © <Year /> {site.name}. All rights reserved.</p>
-          <a href={`mailto:${site.email}`} className="hover:text-foreground hover:underline">
-            {site.email}
-          </a>
+        <div className="flex flex-col gap-3 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Copyright © <Year /> {site.name}. {t.rights}
+          </p>
+          <LanguageLinks current={lang} label={t.language} />
         </div>
       </div>
     </footer>

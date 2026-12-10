@@ -3,8 +3,6 @@
 export const site = {
   name: "Viktor Čierňava",
   url: "https://withviktor.com",
-  description:
-    "Viktor Čierňava is a web designer from Ostrava. He runs Hej Studio, a studio for websites, online shops and marketing,.",
   avatar: "/avatar.jpg",
   email: "business@withviktor.com",
   studio: "https://hej.studio",
@@ -34,50 +32,52 @@ export const socialTiles: Tile[] = [
 ];
 
 // The /stack page, laid out like a Tech Specs sheet: one row per category.
-export type StackItem = { kind: Tile["kind"]; name: string; use: string; href: string };
+// Category names and what each tool is used for live in lib/dictionaries (cs.ts, en.ts).
+export type StackItem = { kind: Tile["kind"]; name: string; href: string };
+export type StackCategory = "languages" | "frontend" | "backend" | "services" | "development" | "everyday";
 
-export const stack: { title: string; items: StackItem[] }[] = [
+export const stack: { id: StackCategory; items: StackItem[] }[] = [
   {
-    title: "Languages",
+    id: "languages",
     items: [
-      { kind: "swift", name: "Swift", use: "Native apps for Apple platforms", href: "https://developer.apple.com/swift/" },
-      { kind: "typescript", name: "TypeScript", use: "Everything else", href: "https://www.typescriptlang.org" },
+      { kind: "swift", name: "Swift", href: "https://developer.apple.com/swift/" },
+      { kind: "typescript", name: "TypeScript", href: "https://www.typescriptlang.org" },
     ],
   },
   {
-    title: "Frontend",
+    id: "frontend",
     items: [
-      { kind: "react", name: "React", use: "Interfaces", href: "https://react.dev" },
-      { kind: "nextjs", name: "Next.js", use: "When the project needs it", href: "https://nextjs.org" },
+      { kind: "react", name: "React", href: "https://react.dev" },
+      { kind: "nextjs", name: "Next.js", href: "https://nextjs.org" },
     ],
   },
   {
-    title: "Backend",
+    id: "backend",
     items: [
-      { kind: "convex", name: "Convex", use: "Reactive backend", href: "https://www.convex.dev" },
-      { kind: "supabase", name: "Supabase", use: "Postgres database", href: "https://supabase.com" },
+      { kind: "convex", name: "Convex", href: "https://www.convex.dev" },
+      { kind: "supabase", name: "Supabase", href: "https://supabase.com" },
     ],
   },
   {
-    title: "Services",
+    id: "services",
     items: [
-      { kind: "stripe", name: "Stripe", use: "Payments", href: "https://stripe.com" },
-      { kind: "posthog", name: "PostHog", use: "Product analytics", href: "https://posthog.com" },
-      { kind: "railway", name: "Railway", use: "Hosting, frontend and backend", href: "https://railway.com" },
+      { kind: "stripe", name: "Stripe", href: "https://stripe.com" },
+      { kind: "posthog", name: "PostHog", href: "https://posthog.com" },
+      { kind: "railway", name: "Railway", href: "https://railway.com" },
     ],
   },
   {
-    title: "Development",
+    id: "development",
     items: [
-      { kind: "claudecode", name: "Claude Code", use: "Coding alongside AI", href: "https://claude.com/claude-code" },
-      { kind: "codex", name: "Codex", use: "OpenAI's coding app, now and then", href: "https://openai.com/codex/" },
+      { kind: "claudecode", name: "Claude Code", href: "https://claude.com/claude-code" },
+      { kind: "codex", name: "Codex", href: "https://openai.com/codex/" },
     ],
   },
   {
-    title: "Everyday",
+    id: "everyday",
     items: [
-      { kind: "mobbin", name: "Mobbin", use: "Design inspiration", href: "https://mobbin.com" },
-      { kind: "wisprflow", name: "Wispr Flow", use: "Dictation", href: "https://wisprflow.ai" },
+      { kind: "mobbin", name: "Mobbin", href: "https://mobbin.com" },
+      { kind: "wisprflow", name: "Wispr Flow", href: "https://wisprflow.ai" },
     ],
   },
 ];
