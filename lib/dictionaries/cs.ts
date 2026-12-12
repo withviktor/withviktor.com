@@ -63,10 +63,19 @@ export const cs: Dictionary = {
       title: "Proč právě já.",
       tagline: "Partner, ne dodavatel.",
       reasons: [
-        { lead: "Přímo s tím, kdo to dělá.", rest: "Mluvíte s člověkem, který váš web navrhuje, od prvního hovoru až po spuštění." },
-        { lead: "Pevná cena,", rest: "dohodnutá před začátkem a napsaná v nabídce." },
+        {
+          lead: "Přímo s tím, kdo to dělá.",
+          rest: "Mluvíte s člověkem, který váš web navrhuje, od prvního hovoru až po spuštění.",
+        },
+        {
+          lead: "Pevná cena,",
+          rest: "dohodnutá před začátkem a napsaná v nabídce.",
+        },
         { lead: "Všechno je vaše.", rest: "Web, účty i data, od prvního dne." },
-        { lead: "Zůstávám i po spuštění,", rest: "s jasným reportem každý měsíc o tom, co fungovalo." },
+        {
+          lead: "Zůstávám i po spuštění,",
+          rest: "s jasným reportem každý měsíc o tom, co fungovalo.",
+        },
       ],
     },
     contact: {
@@ -83,7 +92,8 @@ export const cs: Dictionary = {
     bar: "Nástroje",
     title: "Technické specifikace",
     subtitle: "S čím právě pracuji.",
-    footnote: "Nástroje se mění. Tahle stránka ukazuje, co používám dnes, a aktualizuji ji, když se to změní.",
+    footnote:
+      "Nástroje se mění. Tahle stránka ukazuje, co používám dnes, a aktualizuji ji, když se to změní.",
     categories: {
       languages: "Jazyky",
       frontend: "Frontend",
@@ -95,10 +105,13 @@ export const cs: Dictionary = {
     uses: {
       swift: "Nativní aplikace pro platformy Apple",
       typescript: "Všechno ostatní",
+      php: "WordPress a jiné PHP aplikace",
       react: "Rozhraní",
       nextjs: "Když to projekt potřebuje",
+      laravel: "PHP framework",
       convex: "Reaktivní backend",
       supabase: "Databáze Postgres",
+      wordpress: "Redakční systém",
       stripe: "Platby",
       posthog: "Produktová analytika",
       railway: "Hosting frontendu i backendu",

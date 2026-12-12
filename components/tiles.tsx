@@ -14,6 +14,9 @@ import {
   siTypescript,
   siX,
   siYoutube,
+  siPhp,
+  siLaravel,
+  siWordpress,
 } from "simple-icons";
 import { openaiPath } from "@/components/logos/openai";
 import type { Tile } from "@/lib/site";
@@ -25,27 +28,113 @@ const linkedinPath =
 
 /** Brand marks from Simple Icons, drawn on an app-icon tile. */
 const brands: Partial<
-  Record<Tile["kind"], { path: string; tile: string; glyph: string; size?: string; viewBox?: string }>
+  Record<
+    Tile["kind"],
+    {
+      path: string;
+      tile: string;
+      glyph: string;
+      size?: string;
+      viewBox?: string;
+    }
+  >
 > = {
-  swift: { path: siSwift.path, tile: "bg-white", glyph: "text-[#f05138]", size: "size-full scale-[1.12]" },
-  typescript: { path: siTypescript.path, tile: "bg-white", glyph: "text-[#3178c6]", size: "size-full scale-[1.08]" },
-  react: { path: siReact.path, tile: "bg-[#20232a]", glyph: "text-[#61dafb]", size: "size-6" },
-  nextjs: { path: siNextdotjs.path, tile: "bg-black", glyph: "text-white", size: "size-6" },
-  convex: { path: siConvex.path, tile: "bg-white", glyph: "text-[#ee342f]", size: "size-6" },
-  supabase: { path: siSupabase.path, tile: "bg-[#1c1c1c] dark:bg-[#2e2e2e]", glyph: "text-[#3ecf8e]" },
-  posthog: { path: siPosthog.path, tile: "bg-[#eeefe9]", glyph: "text-black", size: "size-6" },
+  swift: {
+    path: siSwift.path,
+    tile: "bg-white",
+    glyph: "text-[#f05138]",
+    size: "size-full scale-[1.12]",
+  },
+  typescript: {
+    path: siTypescript.path,
+    tile: "bg-white",
+    glyph: "text-[#3178c6]",
+    size: "size-full scale-[1.08]",
+  },
+  php: {
+    path: siPhp.path,
+    tile: "bg-[#777bb3]",
+    glyph: "text-white",
+    size: "size-6",
+  },
+  laravel: {
+    path: siLaravel.path,
+    tile: "bg-[#f55247]",
+    glyph: "text-white",
+    size: "size-6",
+  },
+  wordpress: {
+    path: siWordpress.path,
+    tile: "bg-[#00749c]",
+    glyph: "text-white",
+    size: "size-6",
+  },
+  react: {
+    path: siReact.path,
+    tile: "bg-[#20232a]",
+    glyph: "text-[#61dafb]",
+    size: "size-6",
+  },
+  nextjs: {
+    path: siNextdotjs.path,
+    tile: "bg-black",
+    glyph: "text-white",
+    size: "size-6",
+  },
+  convex: {
+    path: siConvex.path,
+    tile: "bg-white",
+    glyph: "text-[#ee342f]",
+    size: "size-6",
+  },
+  supabase: {
+    path: siSupabase.path,
+    tile: "bg-[#1c1c1c] dark:bg-[#2e2e2e]",
+    glyph: "text-[#3ecf8e]",
+  },
+  posthog: {
+    path: siPosthog.path,
+    tile: "bg-[#eeefe9]",
+    glyph: "text-black",
+    size: "size-6",
+  },
   stripe: { path: siStripe.path, tile: "bg-[#635bff]", glyph: "text-white" },
   railway: { path: siRailway.path, tile: "bg-[#0b0d0e]", glyph: "text-white" },
-  codex: { path: openaiPath, tile: "bg-black", glyph: "text-white", size: "size-6", viewBox: "0 0 180 180" },
-  claudecode: { path: siClaude.path, tile: "bg-[#d97757]", glyph: "text-white", size: "size-6" },
+  codex: {
+    path: openaiPath,
+    tile: "bg-black",
+    glyph: "text-white",
+    size: "size-6",
+    viewBox: "0 0 180 180",
+  },
+  claudecode: {
+    path: siClaude.path,
+    tile: "bg-[#d97757]",
+    glyph: "text-white",
+    size: "size-6",
+  },
   instagram: {
     path: siInstagram.path,
     tile: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)]",
     glyph: "text-white",
   },
-  youtube: { path: siYoutube.path, tile: "bg-white", glyph: "text-[#ff0000]", size: "size-6" },
-  github: { path: siGithub.path, tile: "bg-[#24292f] dark:bg-neutral-800", glyph: "text-white" },
-  x: { path: siX.path, tile: "bg-black", glyph: "text-white", size: "size-4.5" },
+  youtube: {
+    path: siYoutube.path,
+    tile: "bg-white",
+    glyph: "text-[#ff0000]",
+    size: "size-6",
+  },
+  github: {
+    path: siGithub.path,
+    tile: "bg-[#24292f] dark:bg-neutral-800",
+    glyph: "text-white",
+  },
+  x: {
+    path: siX.path,
+    tile: "bg-black",
+    glyph: "text-white",
+    size: "size-4.5",
+  },
   linkedin: { path: linkedinPath, tile: "bg-[#0a66c2]", glyph: "text-white" },
 };
 
@@ -65,7 +154,12 @@ export function Art({ kind }: { kind: Tile["kind"] }) {
   if (brand) {
     return (
       <span className={cn(base, brand.tile, brand.glyph)}>
-        <svg viewBox={brand.viewBox ?? "0 0 24 24"} aria-hidden className={brand.size ?? "size-5"} fill="currentColor">
+        <svg
+          viewBox={brand.viewBox ?? "0 0 24 24"}
+          aria-hidden
+          className={brand.size ?? "size-5"}
+          fill="currentColor"
+        >
           <path d={brand.path} />
         </svg>
       </span>
@@ -85,7 +179,12 @@ export function Art({ kind }: { kind: Tile["kind"] }) {
   // "shop": a client's online shop, for case studies.
   if (kind === "shop") {
     return (
-      <span className={cn(base, "bg-gradient-to-b from-[#ff9f0a] to-[#ff6b00] text-white")}>
+      <span
+        className={cn(
+          base,
+          "bg-gradient-to-b from-[#ff9f0a] to-[#ff6b00] text-white",
+        )}
+      >
         <ShoppingBagIcon aria-hidden className="size-5" strokeWidth={2} />
       </span>
     );
@@ -93,7 +192,12 @@ export function Art({ kind }: { kind: Tile["kind"] }) {
 
   // "next": the app that isn't out yet. A blank icon, waiting for its artwork.
   return (
-    <span className={cn(base, "bg-gradient-to-b from-white to-[#e8e8ed] text-[#86868b] dark:from-[#2c2c2e] dark:to-[#1d1d1f]")}>
+    <span
+      className={cn(
+        base,
+        "bg-gradient-to-b from-white to-[#e8e8ed] text-[#86868b] dark:from-[#2c2c2e] dark:to-[#1d1d1f]",
+      )}
+    >
       <PlusIcon aria-hidden className="size-5" strokeWidth={2} />
     </span>
   );

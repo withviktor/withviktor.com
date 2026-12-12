@@ -63,10 +63,22 @@ export const en = {
       title: "Why work with me.",
       tagline: "A partner, not a supplier.",
       reasons: [
-        { lead: "Straight to the maker.", rest: "You talk to the person designing your site, from the first call to launch." },
-        { lead: "A fixed price,", rest: "agreed before we start and written into the proposal." },
-        { lead: "Everything is yours.", rest: "The site, the accounts and the data, from day one." },
-        { lead: "Still here after launch,", rest: "with a clear report every month on what worked." },
+        {
+          lead: "Straight to the maker.",
+          rest: "You talk to the person designing your site, from the first call to launch.",
+        },
+        {
+          lead: "A fixed price,",
+          rest: "agreed before we start and written into the proposal.",
+        },
+        {
+          lead: "Everything is yours.",
+          rest: "The site, the accounts and the data, from day one.",
+        },
+        {
+          lead: "Still here after launch,",
+          rest: "with a clear report every month on what worked.",
+        },
       ],
     },
     contact: {
@@ -83,7 +95,8 @@ export const en = {
     bar: "Stack",
     title: "Tech Specs",
     subtitle: "What I build with, right now.",
-    footnote: "Tools change. This page lists what I use today, and is updated as that changes.",
+    footnote:
+      "Tools change. This page lists what I use today, and is updated as that changes.",
     categories: {
       languages: "Languages",
       frontend: "Frontend",
@@ -95,10 +108,13 @@ export const en = {
     uses: {
       swift: "Native apps for Apple platforms",
       typescript: "Everything else",
+      php: "WordPress and other PHP apps",
       react: "Interfaces",
       nextjs: "When the project needs it",
+      laravel: "PHP framework",
       convex: "Reactive backend",
       supabase: "Postgres database",
+      wordpress: "Content management",
       stripe: "Payments",
       posthog: "Product analytics",
       railway: "Hosting, frontend and backend",
@@ -135,5 +151,9 @@ export const en = {
 };
 
 /** Widen every string literal to `string`, so the Czech file can say different words in the same shape. */
-type Widen<T> = T extends string ? string : T extends readonly (infer U)[] ? Widen<U>[] : { [K in keyof T]: Widen<T[K]> };
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? Widen<U>[]
+    : { [K in keyof T]: Widen<T[K]> };
 export type Dictionary = Widen<typeof en>;
