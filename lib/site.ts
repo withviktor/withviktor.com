@@ -25,7 +25,7 @@ export type Tile = {
     | "react"
     | "nextjs"
     | "laravel"
-    | "railway"
+    | "vashosting"
     | "convex"
     | "supabase"
     | "wordpress"
@@ -124,7 +124,11 @@ export const stack: { id: StackCategory; items: StackItem[] }[] = [
     items: [
       { kind: "stripe", name: "Stripe", href: "https://stripe.com" },
       { kind: "posthog", name: "PostHog", href: "https://posthog.com" },
-      { kind: "railway", name: "Railway", href: "https://railway.com" },
+      {
+        kind: "vashosting",
+        name: "Váš Hosting",
+        href: "https://vas-hosting.cz",
+      },
     ],
   },
   {

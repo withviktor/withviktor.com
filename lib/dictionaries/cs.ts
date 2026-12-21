@@ -114,7 +114,7 @@ export const cs: Dictionary = {
       wordpress: "Redakční systém",
       stripe: "Platby",
       posthog: "Produktová analytika",
-      railway: "Hosting frontendu i backendu",
+      vashosting: "Hosting frontendu i backendu",
       claudecode: "Programování s AI",
       codex: "Programovací aplikace od OpenAI, občas",
       mobbin: "Inspirace pro design",

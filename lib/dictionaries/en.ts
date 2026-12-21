@@ -117,7 +117,7 @@ export const en = {
       wordpress: "Content management",
       stripe: "Payments",
       posthog: "Product analytics",
-      railway: "Hosting, frontend and backend",
+      vashosting: "Hosting, frontend and backend",
       claudecode: "Coding alongside AI",
       codex: "OpenAI's coding app, now and then",
       mobbin: "Design inspiration",

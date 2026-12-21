@@ -99,7 +99,6 @@ const brands: Partial<
     size: "size-6",
   },
   stripe: { path: siStripe.path, tile: "bg-[#635bff]", glyph: "text-white" },
-  railway: { path: siRailway.path, tile: "bg-[#0b0d0e]", glyph: "text-white" },
   codex: {
     path: openaiPath,
     tile: "bg-black",
@@ -143,6 +142,7 @@ const images: Partial<Record<Tile["kind"], string>> = {
   hej: "/logos/hej-studio.png",
   mobbin: "/logos/mobbin.png",
   wisprflow: "/logos/wispr-flow.png",
+  vashosting: "/logos/vashosting.jpeg",
 };
 
 const base =
