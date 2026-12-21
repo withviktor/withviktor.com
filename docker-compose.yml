@@ -4,9 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
     expose:
-      - "3000"
+      - "0:3000"
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       NODE_OPTIONS: ${NODE_OPTIONS:---max-old-space-size=2048}
-      PORT: "3000"
+      PORT: ${APP_PORT:-3000}
     restart: unless-stopped
