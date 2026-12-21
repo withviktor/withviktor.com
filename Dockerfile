@@ -15,6 +15,12 @@ COPY . .
 RUN --mount=type=cache,id=next-cache,target=/app/.next/cache \
     pnpm run build
 
+FROM base AS dev
+ENV NODE_ENV=development
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+CMD ["pnpm", "run", "dev"]
+
 FROM base AS production
 ENV NODE_ENV=production
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
@@ -25,10 +31,3 @@ COPY --chown=nextjs:nodejs package.json ./package.json
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 USER nextjs
 CMD ["pnpm", "start"]
-
-FROM base AS dev
-ENV NODE_ENV=development
-COPY . .
-RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install
-CMD ["pnpm", "run", "dev"]
