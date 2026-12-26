@@ -12,7 +12,7 @@ export const cs: Dictionary = {
   },
   links: {
     studio: "https://hej.studio",
-    caseStudy: "https://hej.studio/work/koutek-beth",
+    koutekBeth: "https://koutekbeth.cz",
   },
   nav: {
     label: "Hlavní",
@@ -49,7 +49,7 @@ export const cs: Dictionary = {
         title: "Koutek Beth",
         tagline: "E-shop s kartičkami pro děti.",
         note: "Rodiče najdou správnou sadu za pár vteřin a koupí ji jako PDF nebo v tištěné podobě.",
-        cta: "Přečíst případovou studii",
+        cta: "Navštívit koutekbeth.cz",
       },
       stack: {
         eyebrow: "Technické specifikace",

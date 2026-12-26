@@ -58,7 +58,7 @@ export default async function Home() {
   // "The latest." shelf.
   const latest = [
     { ...t.latest.studio, href: dict.links.studio, kind: "hej" as const, featured: true },
-    { ...t.latest.work, href: dict.links.caseStudy, kind: "shop" as const, featured: false },
+    { ...t.latest.work, href: dict.links.koutekBeth, kind: "shop" as const, featured: false },
     { ...t.latest.stack, href: localePath(lang, "/stack"), kind: "typescript" as const, featured: false },
   ];
 

@@ -11,7 +11,7 @@ export const en = {
   },
   links: {
     studio: "https://hej.studio/en",
-    caseStudy: "https://hej.studio/en/work/koutek-beth",
+    koutekBeth: "https://koutekbeth.cz",
   },
   nav: {
     label: "Main",
@@ -49,7 +49,7 @@ export const en = {
         title: "Koutek Beth",
         tagline: "A shop for children's card sets.",
         note: "Parents find the right set in seconds, and buy it as an instant PDF or a printed pack.",
-        cta: "Read the case study",
+        cta: "Visit koutekbeth.cz",
       },
       stack: {
         eyebrow: "Tech specs",

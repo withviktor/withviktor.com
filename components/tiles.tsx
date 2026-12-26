@@ -139,7 +139,7 @@ const brands: Partial<
 
 /** Logos that are app icons themselves, taken from each product's site. */
 const images: Partial<Record<Tile["kind"], string>> = {
-  hej: "/logos/hej-studio.png",
+  hej: "/logos/hej-studio.svg",
   mobbin: "/logos/mobbin.png",
   wisprflow: "/logos/wispr-flow.png",
   vashosting: "/logos/vashosting.jpeg",
@@ -176,7 +176,7 @@ export function Art({ kind }: { kind: Tile["kind"] }) {
     );
   }
 
-  // "shop": a client's online shop, for case studies.
+  // "shop": a client's online shop.
   if (kind === "shop") {
     return (
       <span
